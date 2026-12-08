@@ -8,7 +8,7 @@ menubar: docs-menu
 
 # Build from source
 
-Building the Watchman source code follows standard Go commands. Use `make build` to compile the code and `make check` to run linters and tests. `go run ./cmd/server` and `go build` without `-tags libpostal` use [usaddress](https://github.com/moov-io/watchman/tree/master/pkg/usaddress) for address parsing. See [Go library](/watchman/usage-go/).
+Building the Watchman source code follows standard Go commands. Run `make setup-webui` one time before `make build`. `make setup-webui` installs the `fyne` tool. `go install` puts the `fyne` tool in the directory that `go env GOBIN` shows. Add the `go env GOBIN` directory to `PATH`. Run `make build` to compile the code. `make build` also runs the `build-webui` target. The `build-webui` target uses the `fyne` tool and `python3`. Run `make check` to run the linters and the tests. `go run ./cmd/server` and `go build` without `-tags libpostal` use [usaddress](https://github.com/moov-io/watchman/tree/master/pkg/usaddress) for address parsing. See [Go library](/watchman/usage-go/).
 
 ## libpostal
 
