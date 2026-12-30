@@ -129,7 +129,7 @@ func splitInlineFormer(s string) (string, []string) {
 }
 
 func indexFormerMarker(s string) (start, end int, ok bool) {
-	lower := strings.ToLower(s)
+	lower := lowerASCII(s)
 	bestStart := -1
 	bestEnd := 0
 	for _, m := range formerMarkers {
@@ -155,7 +155,7 @@ func indexFormerMarker(s string) (start, end int, ok bool) {
 }
 
 func indexExToken(s string) (start, end int, ok bool) {
-	lower := strings.ToLower(s)
+	lower := lowerASCII(s)
 	for i := 0; i+2 <= len(lower); {
 		j := strings.Index(lower[i:], "ex")
 		if j < 0 {
@@ -179,6 +179,16 @@ func indexExToken(s string) (start, end int, ok bool) {
 		i = j + 2
 	}
 	return 0, 0, false
+}
+
+func lowerASCII(s string) string {
+	b := []byte(s)
+	for i, c := range b {
+		if 'A' <= c && c <= 'Z' {
+			b[i] = c + ('a' - 'A')
+		}
+	}
+	return string(b)
 }
 
 func splitFormerList(s string) []string {
