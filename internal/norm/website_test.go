@@ -26,6 +26,10 @@ func TestWebsite(t *testing.T) {
 		{name: "query string", input: "https://example.com/path?q=1#frag", expected: "example.com"},
 		{name: "userinfo", input: "https://user:pass@mail.ckba.net/inbox", expected: "mail.ckba.net"},
 		{name: "whitespace", input: "  www.tidewaterco.com  ", expected: "tidewaterco.com"},
+		{name: "at sign in path", input: "https://medium.com/@someone", expected: "medium.com"},
+		{name: "at sign in query", input: "https://example.com/path?email=a@b.com", expected: "example.com"},
+		{name: "at sign in fragment", input: "https://example.com#@foo", expected: "example.com"},
+		{name: "scheme in query", input: "example.com/redir?u=http://evil.org/x", expected: "example.com"},
 		{name: "https default port", input: "https://suex.io:443", expected: "suex.io"},
 	}
 
